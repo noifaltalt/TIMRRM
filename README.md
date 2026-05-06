@@ -1,6 +1,6 @@
 # TIMRRN 
 
-TIMRRN (short for Timisoara Railroad Notifier) is a web application that provides notifications about train location and possible intersections with railroad crossings. It uses the [OpenStreetMap](https://www.openstreetmap.org/) Overpass API to retrieve map data and calculate the distance between the train and railroad crossings.
+TIMRRN (short for Timisoara Railroad Notifier) is a application that provides notifications about train location and possible intersections with railroad crossings. It uses the [OpenStreetMap](https://www.openstreetmap.org/) Overpass API to retrieve map data and calculate the distance between the train and railroad crossings.
 
 ## Data Sources
 
