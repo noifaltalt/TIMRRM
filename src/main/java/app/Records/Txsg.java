@@ -1,4 +1,6 @@
-package app.Records;
+package Records;
+
+import Records.Point;
 
 public record Txsg(Point startpoint, Point endpoint){
     

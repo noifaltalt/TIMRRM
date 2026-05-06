@@ -1,4 +1,4 @@
-package app.Records;
+package Records;
 
 public record Point(double lat, double lon){
     

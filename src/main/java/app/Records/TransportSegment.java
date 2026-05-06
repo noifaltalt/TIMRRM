@@ -1,5 +1,6 @@
-package app.Records;
+package Records;
 
+import Records.Txsg;
 
 public record TransportSegment(Txsg start, Txsg end){
     

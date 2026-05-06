@@ -1,7 +1,5 @@
-package app;
-
-import app.Records.Point;
-import app.Records.Txsg;
+import Records.Point;
+import Records.Txsg;
 import java.util.List;
 
 public class NetworkData {
