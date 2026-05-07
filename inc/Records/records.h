@@ -16,10 +16,10 @@ typedef struct {
     Txsg end;
 } TransportSegment;
 
-Point make_point(double lat, double lon);
-
-Txsg make_txsg(Point startpoint, Point endpoint);
-
-TransportSegment make_transportSegment(Txsg start, Txsg end);
+typedef struct {
+    Point stopCoords;
+    long arrival_time;
+    long departure_time;
+} Stop;
 
 #endif
