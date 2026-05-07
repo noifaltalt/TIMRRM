@@ -19,16 +19,16 @@ SRCS = $(call rwildcard,$(SRC_DIR),*.c)
 #Per-build object lists (each build has its own subdirectory)
 DEBUG_OBJS   = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/debug/%.o,$(SRCS))
 RELEASE_OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/release/%.o,$(SRCS))
-NATIVE_OBJS  = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/native/%.o,$(SRCS))
+TEST_OBJS  = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/test/%.o,$(SRCS))
 
 #Compiler Flags
 INCLUDE_FLAGS    = -I$(abspath $(INC_DIR))
-LINK_FLAGS       = -lSDL3
+LINK_FLAGS       = -lm
 DEPENDENCY_FLAGS = -MMD -MP
 WARN_FLAGS       = -Wall -Wextra -Wpedantic -fdiagnostics-color=always
 DEBUG_FLAGS      = -Og -ggdb3 -DDEBUG
 RELEASE_FLAGS    = -O3 -flto -mtune=generic
-NATIVE_FLAGS     = -O3 -flto -march=native
+TEST_FLAGS       = -lcunit
 USE_FLAGS        =
 
 #Use flags
@@ -63,9 +63,9 @@ debug: $(BIN_DIR)/$(TARGET)-debug
 release: CFLAGS += $(RELEASE_FLAGS)
 release: $(BIN_DIR)/$(TARGET)-release
 
-#Native build
-native: CFLAGS += $(NATIVE_FLAGS)
-native: $(BIN_DIR)/$(TARGET)-native
+#Test build
+test: CFLAGS += $(TEST_FLAGS)
+test: $(BIN_DIR)/$(TARGET)-test
 
 #Compile objects - auto-generate dependency files with -MMD -MP
 $(OBJ_DIR)/debug/%.o: $(SRC_DIR)/%.c
@@ -76,7 +76,7 @@ $(OBJ_DIR)/release/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -MF $(@:.o=.d) -c $< -o $@
 
-$(OBJ_DIR)/native/%.o: $(SRC_DIR)/%.c
+$(OBJ_DIR)/test/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -MF $(@:.o=.d) -c $< -o $@
 
@@ -90,13 +90,13 @@ $(BIN_DIR)/$(TARGET)-debug: $(DEBUG_OBJS) | $(BIN_DIR)
 $(BIN_DIR)/$(TARGET)-release: $(RELEASE_OBJS) | $(BIN_DIR)
 	$(CC) $(CFLAGS) $^ -o $@ $(LINK_FLAGS)
 
-$(BIN_DIR)/$(TARGET)-native: $(NATIVE_OBJS) | $(BIN_DIR)
+$(BIN_DIR)/$(TARGET)-test: $(TEST_OBJS) | $(BIN_DIR)
 	$(CC) $(CFLAGS) $^ -o $@ $(LINK_FLAGS)
 
 #Include auto-generated header dependency files
 -include $(DEBUG_OBJS:.o=.d)
 -include $(RELEASE_OBJS:.o=.d)
--include $(NATIVE_OBJS:.o=.d)
+-include $(TEST_OBJS:.o=.d)
 
 #Use flags - Gentoo represent
 use:
@@ -128,7 +128,7 @@ help:
 	@echo "  init     : Initialises Source and Include directories"
 	@echo "  debug    : Build debug version"
 	@echo "  release  : Build release version"
-	@echo "  native   : Build with native CPU optimizations"
+	@echo "  test     : Build test version"
 	@echo "  use      : Shows use flags"
 	@echo "  assets   : Compile raw assets to useable resources"
 	@echo "  clean    : Remove all build artifacts"
@@ -138,4 +138,4 @@ help:
 	@echo "Binaries output to: $(BIN_DIR)"
 	@echo "Objects output to: $(OBJ_DIR)"
 
-.PHONY: init debug release native use clean clangd help
+.PHONY: init debug release test use clean clangd help

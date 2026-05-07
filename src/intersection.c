@@ -1,4 +1,4 @@
-#include "../inc/Records/records.h"
+#include "records/records.h"
 
 #include <stdlib.h>
 #include <math.h>

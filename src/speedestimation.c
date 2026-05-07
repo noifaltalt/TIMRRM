@@ -1,9 +1,9 @@
 #include <math.h>
-#include <sqlite3.h>
+#include "sqlite3.h"
 #include <time.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include "../inc/Records/records.h"
+#include "records/records.h"
 
 /*
  * Methods related to establishing a database connection should go into the initializer, not here
@@ -12,7 +12,7 @@ sqlite3 *db;
 char *zErrMsg = 0;
 int rc;
 
-void establishConnection() {
+void establishConnection(void) {
 
     rc = sqlite3_open("timrrn.sqlite", &db);
 
@@ -24,6 +24,6 @@ void establishConnection() {
     }
 }
 
-void closeConnection(){
+void closeConnection(void){
     sqlite3_close(db);
 }
