@@ -1,5 +1,5 @@
 #Project Configuration
-TARGET  = nine-months-to-winter
+TARGET  = TIMRRN
 CC      = clang
 SRC_DIR = ./src
 INC_DIR = ./inc
