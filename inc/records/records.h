@@ -11,11 +11,6 @@ typedef struct _Txsg {
     Coordinates end_point;
 } Txsg;
 
-typedef struct {
-    Txsg start;
-    Txsg end;
-} TransportSegment;
-
 typedef struct _Stop {
     Coordinates stop_coords;
     long arrival_time;
