@@ -1,14 +1,14 @@
 #ifndef RECORDS_H
 #define RECORDS_H
 
-typedef struct {
+typedef struct _Coordinates {
     double lat;
     double lon;
-} Point;
+} Coordinates;
 
-typedef struct {
-    Point startpoint;
-    Point endpoint;
+typedef struct _Txsg {
+    Coordinates start_point;
+    Coordinates end_point;
 } Txsg;
 
 typedef struct {
@@ -16,8 +16,8 @@ typedef struct {
     Txsg end;
 } TransportSegment;
 
-typedef struct {
-    Point stopCoords;
+typedef struct _Stop {
+    Coordinates stop_coords;
     long arrival_time;
     long departure_time;
 } Stop;

@@ -23,7 +23,7 @@ TEST_OBJS  = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/test/%.o,$(SRCS))
 
 #Compiler Flags
 INCLUDE_FLAGS    = -I$(abspath $(INC_DIR))
-LINK_FLAGS       = -lm
+LINK_FLAGS       = -lm -lSDL3
 DEPENDENCY_FLAGS = -MMD -MP
 WARN_FLAGS       = -Wall -Wextra -Wpedantic -fdiagnostics-color=always
 DEBUG_FLAGS      = -Og -ggdb3 -DDEBUG
