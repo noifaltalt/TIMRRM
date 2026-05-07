@@ -6,6 +6,8 @@
 bin/
 obj/
 art/out
+target/
+.idea
 
 # Object files
 *.o
