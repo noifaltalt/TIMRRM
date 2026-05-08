@@ -1,8 +1,8 @@
 #include <CUnit/CUnit.h>
 #include <CUnit/Basic.h>
 #include <CUnit/TestDB.h>
-#include "../inc/intersection.h"
-#include "../inc/tests/segments.h"
+#include "intersection.h"
+#include "tests/segments.h"
 
 void test_empty_roads(void){
     Intersection out;

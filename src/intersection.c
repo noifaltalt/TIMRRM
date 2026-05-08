@@ -49,19 +49,15 @@ Coordinates intersectTwoSegments(const Txsg* road_seg, const Txsg* rail_seg){
 }
 
 void intersectOneSegment(const Txsg* road_seg, const Txsg* rail, size_t rail_count){
-    //Coordinates result;
 
-    if(rail_count == 0) return;
+    if (rail_count == 0) return;
 
     const Txsg* rail_seg = &rail[0];
-
     const Txsg* rest = rail + 1;
     //size_t rest_count = rail_count - 1;
 
     intersectTwoSegments(road_seg, rail_seg);
-
     intersectOneSegment(road_seg, rest, rail_count);
-
 }
 
 void intersections(const Txsg* roads, size_t road_count, const Txsg* rail, size_t rail_count, Intersection *out){
