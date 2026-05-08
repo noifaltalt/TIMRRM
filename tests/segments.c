@@ -1,5 +1,5 @@
 #include <stdlib.h>
-#include "../inc/Records/records.h"
+#include "records/records.h"
 
 const Txsg RAIL[] = {
     {{1414.52, -6.14}, {1853.33, 1448.93}},
