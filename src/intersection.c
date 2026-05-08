@@ -67,16 +67,21 @@ Coordinates intersectTwoSegments(const Txsg* road_seg, const Txsg* rail_seg){
  */
 Coordinates intersectOneSegment(const Txsg* road_seg, const Txsg* rail, size_t rail_count){
 
-    Coordinates intersection;
-    
-    if (rail_count == 0) return;
+    Coordinates intersection = {
+        intersection.lat = (double) SIZE_MAX,
+        intersection.lon = (double) SIZE_MAX,
+    };
+
+    if (rail_count == 0) return intersection;
 
     const Txsg* rail_seg = &rail[0];
     const Txsg* rest = rail + 1;
     //size_t rest_count = rail_count - 1;
 
-    intersectTwoSegments(road_seg, rail_seg);
+    intersection = intersectTwoSegments(road_seg, rail_seg);
     intersectOneSegment(road_seg, rest, rail_count);
+
+    return intersection;
 }
 
 /*
@@ -93,6 +98,8 @@ void intersections(const Txsg* roads, size_t road_count, const Txsg* rail, size_
     const Txsg* rest = roads + 1;
     size_t rest_count = road_count -1;
 
-    intersectOneSegment(road_seg, rail, rail_count);
+    Coordinates intersection = intersectOneSegment(road_seg, rail, rail_count);
     intersections(rest, rest_count, rail, rail_count, out);
+
+    out->point = intersection;
 }

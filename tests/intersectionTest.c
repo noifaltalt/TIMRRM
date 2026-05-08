@@ -2,24 +2,40 @@
 #include <CUnit/Basic.h>
 #include <CUnit/TestDB.h>
 #include "intersection.h"
+#include "records/records.h"
 #include "tests/segments.h"
 
+/*
+ * CUnit method to test intersection method with no ROAD list supplied
+ */
 void test_empty_roads(void){
     Intersection out;
-    init(&out);
+    Coordinates noInter = {
+        noInter.lat = (double) SIZE_MAX,
+        noInter.lon = (double) SIZE_MAX,
+    };
+
     intersections(NULL, 0, RAIL, RAIL_COUNT, &out);
-    CU_ASSERT_EQUAL(out.size, 0);
-    intersection_free(&out);
-}
+    // make out give a size
+
+    // This probably could be changed to compare both structs
+    // If it cannot be done, we can also just replace noInter.lat/lon with SIZE_MAX;
+    // Issues with this is that other implementations need to compare with actual intersection counts
+    // the test_known_intersection has 1 intersection point
+    // CU_ASSERT_EQUAL("somehow get amount of elements in the struct",(double) SIZE_MAX)
+    CU_ASSERT_EQUAL(out.point.lat,(double) SIZE_MAX);
+    CU_ASSERT_EQUAL(out.point.lon,(double) SIZE_MAX);
+    }
 
 void test_known_intersection(void){
-    Txsg road = { {0.0, 0.0}, {2.0, 2.0}};
-    Txsg rail = { {0.0, 2.0}, {2.0, 0.0}};
+
     Intersection out;
-    init(&out);
-    intersect_two_segments(&road,&rail,&out);
-    CU_ASSERT_EQUAL(out.size,1);
-    intersection_free(&out);
+
+    intersections(ROADS,ROAD_COUNT,RAIL,RAIL_COUNT,&out);
+
+    CU_ASSERT_NOT_EQUAL(out.point.lat,(double) SIZE_MAX);
+    CU_ASSERT_NOT_EQUAL(out.point.lon,(double) SIZE_MAX);
+
 }
 
 int main(void){

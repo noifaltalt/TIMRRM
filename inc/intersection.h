@@ -5,7 +5,7 @@
 #include "records/records.h"
 #include "datastructs/queue.h"
 
-typedef struct _Intersection {} Intersection;
+typedef struct _Intersection { Coordinates point; } Intersection;
 
 QUEUE_DECLARE(Coordinates)
 
