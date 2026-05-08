@@ -12,6 +12,13 @@ DYNAMIC_ARRAY_DEFINE(Coordinates)
 QUEUE_DEFINE(Coordinates)
 
 //Note: with some luck we can take the pointer and to the array
+/*
+ * computeIntersection
+ * Calculates an intersection points between 4 sets of Coordinates. Returns either a 1, if an intersection point is found, or 0
+ * if an intersection point is not found
+ *
+ * The data definition for the Coordinates structure can be found in /inc/records/records.h
+ */
 Coordinates computeIntersection(Coordinates roadStart, Coordinates roadEnd, Coordinates railStart, Coordinates railEnd){
 	Coordinates intersection = {
    		intersection.lat = (double) SIZE_MAX,
@@ -42,14 +49,26 @@ Coordinates computeIntersection(Coordinates roadStart, Coordinates roadEnd, Coor
     return intersection;
 }
 
+/*
+ * intersectTwoSegments
+ * Calculates the intersection point between a ROAD Txsg and a RAIL Txsg
+ */
 Coordinates intersectTwoSegments(const Txsg* road_seg, const Txsg* rail_seg){
     return computeIntersection(
         road_seg->start_point, road_seg->end_point, rail_seg->start_point, rail_seg->end_point
     );
 }
 
-void intersectOneSegment(const Txsg* road_seg, const Txsg* rail, size_t rail_count){
+/*
+ * intersectOneSegment
+ * Calculates the intersection point between a ROAD TxSG and a RAIL Network
+ *
+ * The definition of TxSG can be found in inc/records/records.h
+ */
+Coordinates intersectOneSegment(const Txsg* road_seg, const Txsg* rail, size_t rail_count){
 
+    Coordinates intersection;
+    
     if (rail_count == 0) return;
 
     const Txsg* rail_seg = &rail[0];
@@ -60,6 +79,12 @@ void intersectOneSegment(const Txsg* road_seg, const Txsg* rail, size_t rail_cou
     intersectOneSegment(road_seg, rest, rail_count);
 }
 
+/*
+ * intersections
+ * Calculates the intersection points between a ROAD Network and a RAIL Network
+ *
+ *
+ */
 void intersections(const Txsg* roads, size_t road_count, const Txsg* rail, size_t rail_count, Intersection *out){
     if (road_count == 0) return;
 
