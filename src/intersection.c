@@ -14,8 +14,8 @@ QUEUE_DEFINE(Coordinates)
 //Note: with some luck we can take the pointer and to the array
 Coordinates computeIntersection(Coordinates roadStart, Coordinates roadEnd, Coordinates railStart, Coordinates railEnd){
 	Coordinates intersection = {
-   		intersection.lat = SIZE_MAX,
-     	intersection.lon = SIZE_MAX,
+   		intersection.lat = (double) SIZE_MAX,
+     	intersection.lon = (double) SIZE_MAX,
     };
 
 	double r_lat = roadEnd.lat - roadStart.lat;
@@ -49,14 +49,14 @@ Coordinates intersectTwoSegments(const Txsg* road_seg, const Txsg* rail_seg){
 }
 
 void intersectOneSegment(const Txsg* road_seg, const Txsg* rail, size_t rail_count){
-    Coordinates result;
+    //Coordinates result;
 
     if(rail_count == 0) return;
 
     const Txsg* rail_seg = &rail[0];
 
     const Txsg* rest = rail + 1;
-    size_t rest_count = rail_count - 1;
+    //size_t rest_count = rail_count - 1;
 
     intersectTwoSegments(road_seg, rail_seg);
 
