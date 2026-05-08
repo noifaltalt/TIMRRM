@@ -1,9 +1,5 @@
-#include <math.h>
-#include <sqlite3.h>
-#include <time.h>
-#include <stdlib.h>
 #include <stdio.h>
-#include "../inc/Records/records.h"
+#include "sqlite3.h"
 
 #define EARTH_RADIUS 6371000.0
 
@@ -14,9 +10,7 @@ sqlite3 *db;
 char *zErrMsg = 0;
 int rc;
 
-
-void establishConnection() {
-
+void establishConnection(void) {
     rc = sqlite3_open("timrrn.sqlite", &db);
 
     if(rc){
@@ -27,7 +21,7 @@ void establishConnection() {
     }
 }
 
-void closeConnection(){
+void closeConnection(void){
     sqlite3_close(db);
 }
 

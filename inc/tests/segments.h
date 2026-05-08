@@ -1,7 +1,7 @@
 #ifndef SEGMENTS_H
 #define SEGMENTS_H
 
-#include "../Records/records.h"
+#include "records/records.h"
 #include <stdlib.h>
 
 extern const Txsg RAIL[];
