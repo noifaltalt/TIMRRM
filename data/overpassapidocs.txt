@@ -8,6 +8,7 @@ More information can be found at: wiki.openstreetmap.org/wiki/Key:highway
 <node k="railway"> -> represents any type of railway, light rail->metros->monorails-> trams
 Timisoara is only has trams and trains, which should have railway nodes so no need to bother about anything else
 Level_crossing shows intersections between rails and roads
+<tram_level_crossing> is NOT something we track 
 
 
 More information can be found at: wiki.openstreetmap.org/wiki/Key:railway
