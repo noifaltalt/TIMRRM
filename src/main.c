@@ -1,8 +1,11 @@
 #define SDL_MAIN_USE_CALLBACKS 1
 
 #include <SDL3/SDL_main.h>
+#include "database.h"
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
+    // Starts a connection with the database
+    establishConnection();
 	return SDL_APP_CONTINUE;
 }
 

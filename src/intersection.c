@@ -12,6 +12,7 @@ DYNAMIC_ARRAY_DEFINE(Coordinates)
 QUEUE_DEFINE(Coordinates)
 
 //Note: with some luck we can take the pointer and to the array
+
 /*
  * computeIntersection
  * Calculates an intersection points between 4 sets of Coordinates. Returns either a 1, if an intersection point is found, or 0
