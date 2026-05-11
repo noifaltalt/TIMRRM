@@ -3,9 +3,11 @@
 
 #include <records/records.h>
 
-void establishConnection();
+void establishConnection(void);
 
-void closeConnection();
+void closeConnection(void);
+
+void routeId(void);
 
 void tripId(Trip* trip);
 
