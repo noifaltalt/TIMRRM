@@ -4,8 +4,10 @@
 
 #include "sqlite3.h"
 #include "records/records.h"
+#include "datastructs/dynamic_array.h"
 
 #define EARTH_RADIUS_METERS 6371000.0
+DYNAMIC_ARRAY_DEFINE(Trip)
 
 /*
  * Methods related to establishing a database connection should go into the initializer, not here
@@ -28,17 +30,41 @@ void closeConnection(void){
     sqlite3_close(db);
 }
 
-void tripId(Trip* trip){
+/*
+ * Method to add routeId to Trip struct
+ */
+void routeId(void){
+
+    sqlite3_stmt* stmt;
+    sqlite3_prepare_v2(db, "SELECT route_id FROM routes", -1, &stmt, NULL);
+
+    while(sqlite3_step(stmt) == SQLITE_ROW){
+        Trip trip = {
+            trip.trip_id = (int) SIZE_MAX,
+            trip.route_id = sqlite3_column_int(stmt,0),
+        };
+    }
+
+    SDL_LogInfo(4, "Routes loaded succsefully");
+    sqlite3_finalize(stmt);
+}
+
+/*
+ * Method to get tripId for a train route
+ * Needs route_id from trip struct in order for it to get trip_id
+ *
+ */
+void tripId(Trip trip){
 
     sqlite3_stmt* stmt;
     sqlite3_prepare_v2(db, "SELECT trip_id FROM trips WHERE route_id = ?", -1, &stmt, NULL);
 
-    sqlite3_bind_int(stmt,1,trip->route_id);
+    sqlite3_bind_int(stmt,1,trip.route_id);
 
     while(sqlite3_step(stmt) == SQLITE_ROW){
         int trip_id = sqlite3_column_int(stmt,0);
 
-        trip->trip_id = (int) trip_id;
+        trip.trip_id = (int) trip_id;
 
     }
 
@@ -51,7 +77,7 @@ void tripId(Trip* trip){
  * Adds the arrival time into the arrival_time var in Stop struct
  *
  */
-void arr_time(Stop* toStop, Trip* trip){
+void arr_time(Stop* toStop, Trip trip){
 
     // this can be done with time.h
     // we might need to account for UTC +2 [EET] (UTC +3 [EEST])
@@ -68,7 +94,7 @@ void arr_time(Stop* toStop, Trip* trip){
     sqlite3_prepare_v2(db, "SELECT arrival_time FROM stop_times WHERE stop_id = ? AND trip_id = ? AND arrival_time >= ?",-1,&statement,NULL);
 
     sqlite3_bind_int(statement, 1, toStop->stop_id);
-    sqlite3_bind_int(statement, 2, trip->trip_id);
+    sqlite3_bind_int(statement, 2, trip.trip_id);
     sqlite3_bind_text(statement, 3, current_time,-1,SQLITE_TRANSIENT);
 
     while(sqlite3_step(statement) == SQLITE_ROW){
@@ -96,7 +122,7 @@ void arr_time(Stop* toStop, Trip* trip){
  * Adds the departure time into the long departure_time var in Stop struct
  *
  */
-void dep_time(Stop* fromStop, Trip* trip){
+void dep_time(Stop* fromStop, Trip trip){
 
     // this can be done with time.h
     // we might need to account for UTC +2 [EET] (UTC +3 [EEST])
@@ -114,7 +140,7 @@ void dep_time(Stop* fromStop, Trip* trip){
     sqlite3_prepare_v2(db, "SELECT departure_time FROM stop_times WHERE stop_id = ? AND trip_id = ? AND departure_time >= ?",-1,&statement,NULL);
 
     sqlite3_bind_int(statement, 1, fromStop->stop_id);
-    sqlite3_bind_int(statement, 2, trip->trip_id);
+    sqlite3_bind_int(statement, 2, trip.trip_id);
     sqlite3_bind_text(statement,3, current_time, -1, SQLITE_TRANSIENT);
 
     while(sqlite3_step(statement) == SQLITE_ROW){
