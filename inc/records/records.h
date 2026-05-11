@@ -12,9 +12,15 @@ typedef struct _Txsg {
 } Txsg;
 
 typedef struct _Stop {
+    int stop_id;
     Coordinates stop_coords;
     long arrival_time;
     long departure_time;
 } Stop;
+
+typedef struct _Trip {
+    int trip_id;
+    int route_id;
+} Trip;
 
 #endif
