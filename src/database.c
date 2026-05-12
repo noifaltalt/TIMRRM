@@ -68,6 +68,7 @@ void tripId(Trip trip){
 
     }
 
+    SDL_LogInfo(4,"Trips loaded succesfully");
     sqlite3_finalize(stmt);
 }
 
