@@ -4,9 +4,8 @@
 #include "records/records.h"
 #include "sqlite3.h"
 
-extern void establishConnection(void);
-extern void closeConnetion(void);
-extern double calculateDistance(Stop* fromStop, Stop* toStop);
-extern long calculateTransitTime(Stop* fromStop, Stop* toStop);
+extern double calculateSpeed(Stop* fromStop, Stop* toStop);
+extern double calculateDistance(Coordinates toStop, Coordinates fromStop);
+extern long calculateTransitTime(long arrival_time, long departure_time);
 
 #endif
