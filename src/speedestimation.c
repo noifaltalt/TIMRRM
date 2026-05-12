@@ -5,11 +5,27 @@
 
 #define EARTH_RADIUS_METERS 6371000.0
 
-double calculateDistance(Stop* fromStop, Stop* toStop){
-    double phi1 = fromStop->stop_coords.lat * SDL_PI_D / 180.0;
-    double phi2 = toStop->stop_coords.lat * SDL_PI_D / 180.0;
-    double deltaPhi = (toStop->stop_coords.lat - fromStop->stop_coords.lat) * SDL_PI_D / 180.0;
-    double deltaLambda = (toStop->stop_coords.lon - fromStop->stop_coords.lon) * SDL_PI_D / 180.0;
+double calculateSpeed(Stop* fromStop, Stop* toStop){
+
+    long travelTime = calculateTransitTime(toStop->arrival_time, fromStop->departure_time);
+    double distance = calculateDistance(toStop->stop_coords,fromStop->stop_coords);
+
+    double speed = distance / travelTime;
+
+    return speed;
+}
+
+
+/*
+ * Haversine distance calculation will give straight line from Point A to Point B
+ * A different implementation or possibly a routing algorithm is needed to give a proper route estimation
+ * and distance calculator
+ */
+double calculateDistance(Coordinates toStop, Coordinates fromStop){
+    double phi1 = fromStop.lat * SDL_PI_D / 180.0;
+    double phi2 = toStop.lat * SDL_PI_D / 180.0;
+    double deltaPhi = (toStop.lat - fromStop.lat) * SDL_PI_D / 180.0;
+    double deltaLambda = (toStop.lon - fromStop.lon) * SDL_PI_D / 180.0;
 
     double a = SDL_pow(SDL_sin(deltaPhi / 2.0), 2.0) +
                SDL_cos(phi1) * SDL_cos(phi2) *
@@ -21,8 +37,8 @@ double calculateDistance(Stop* fromStop, Stop* toStop){
 
 }
 
-long calculateTransitTime(Stop* fromStop, Stop* toStop){
-    long totalTravelTime = toStop->arrival_time - fromStop->departure_time;
+long calculateTransitTime(long arrival_time, long departure_time){
+    long totalTravelTime = arrival_time - departure_time;
 
     return totalTravelTime;
 }
