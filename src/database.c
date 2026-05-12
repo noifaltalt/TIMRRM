@@ -13,7 +13,6 @@ DYNAMIC_ARRAY_DEFINE(Trip)
  * Methods related to establishing a database connection should go into the initializer, not here
  */
 sqlite3 *db;
-char *zErrMsg = 0;
 int rc;
 
 void establishConnection(void) {
