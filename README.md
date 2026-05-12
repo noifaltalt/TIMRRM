@@ -2,6 +2,8 @@
 
 TIMRRN (short for Timisoara Railroad Notifier) is a application that provides notifications about train location and possible intersections with railroad crossings. It uses the [OpenStreetMap](https://www.openstreetmap.org/) Overpass API to retrieve map data and calculate the distance between the train and railroad crossings.
 
+This repository is a clone of the actual TIMRRN repository. Code and pull requests should not be submitted here.
+
 ## Data Sources
 
 The GTFS is provided by the National Railway Agency of Romania (CFR), as well as private companies, and can be found at (https://data.gov.ro/organization/sc-informatica-feroviara-sa). The GTFS files will be updated whenever new data is available.
